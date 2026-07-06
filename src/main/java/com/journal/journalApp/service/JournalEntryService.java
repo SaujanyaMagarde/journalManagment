@@ -1,17 +1,17 @@
 package com.journal.journalApp.service;
 
-import com.journal.journalApp.entity.JournalEntry;
-import com.journal.journalApp.entity.User;
-import com.journal.journalApp.repository.JournalEntryRepository;
-import com.journal.journalApp.repository.UserRepository;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
+import com.journal.journalApp.entity.JournalEntry;
+import com.journal.journalApp.entity.User;
+import com.journal.journalApp.repository.JournalEntryRepository;
 
 
 @Component
