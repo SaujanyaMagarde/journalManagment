@@ -32,4 +32,8 @@ build/
 ### VS Code ###
 .vscode/
 
+### Sensitive config ###
 application.properties
+
+### Accidental extractions ###
+META-INF/

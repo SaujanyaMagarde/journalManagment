@@ -1,14 +1,14 @@
 package com.journal.journalApp.entity;
 
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.NonNull;
+import java.time.LocalDateTime;
+
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.time.LocalDateTime;
-import java.util.Date;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.NonNull;
 
 //map this with mongodb document
 @Document(collection = "journal_entries")

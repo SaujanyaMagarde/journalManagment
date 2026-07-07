@@ -29,7 +29,7 @@ public class JournalEntryService {
         journalEntry.setDate(LocalDateTime.now());
         journalEntryRepository.save(journalEntry);
         user.getJournalEntries().add(journalEntry);
-        userService.saveEntry(user);
+        userService.saveUserDirectly(user); // save user without re-encoding password
     }
 
     public void saveEntry(JournalEntry journalEntry) {
@@ -44,11 +44,25 @@ public class JournalEntryService {
         return journalEntryRepository.findById(journalEntryId);
     }
 
+    @Transactional
     public void deleteJournelEntryById(ObjectId journalEntryId,String username){
-        User user = userService.findByUsername(username);
-        user.getJournalEntries().remove(journalEntryRepository.findById(journalEntryId).get());
-        userService.saveEntry(user);
-        journalEntryRepository.deleteById(journalEntryId);
+        try {
+            User user = userService.findByUsername(username);
+            boolean remove = user.getJournalEntries().remove(journalEntryRepository.findById(journalEntryId).get());
+            if(remove) {
+                userService.saveUserDirectly(user); // save user without re-encoding password
+                journalEntryRepository.deleteById(journalEntryId);
+            }
+        }
+        catch (Exception e) {
+            throw e;
+        }
     }
 
+    public List<JournalEntry> findByUserName(String username){
+        User user = userService.findByUsername(username);
+        return user.getJournalEntries();
+    }
 }
+
+
